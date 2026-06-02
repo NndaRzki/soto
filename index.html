@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soto Bogor Nanda - Menu & Pesanan Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        sotogreen: {
+                            50: '#f0fdf4',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                            900: '#14532d',
+                            950: '#052e16',
+                        },
+                        sotoyellow: {
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        .hero-pattern {
+            background-color: #052e16;
+            background-image: radial-gradient(#166534 0.7px, transparent 0.7px);
+            background-size: 35px 35px;
+        }
+        .cart-badge {
+            animation: pop 0.3s ease-out;
+        }
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased overflow-x-hidden">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-2">
+                    <div class="w-10 h-10 bg-sotogreen-700 rounded-xl flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-bowl-food text-sotoyellow-400"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-sotogreen-900 font-serif uppercase">Soto Bogor <span class="italic text-sotoyellow-600">Nanda</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8 font-bold text-[10px] uppercase tracking-widest text-stone-400">
+                    <a href="#santan" class="hover:text-sotogreen-700 transition">Santan</a>
+                    <a href="#mie" class="hover:text-sotogreen-700 transition">Mie</a>
+                    <a href="#bening" class="hover:text-sotogreen-700 transition">Bening</a>
+                    <a href="#minuman" class="hover:text-sotogreen-700 transition">Minuman</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <div class="relative cursor-pointer p-2 bg-sotogreen-50 rounded-full text-sotogreen-700" onclick="window.location.href='#menu-container'">
+                        <i class="fa-solid fa-cart-shopping text-lg"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-red-600 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full hidden">0</span>
+                    </div>
+                    <button id="menu-btn" class="md:hidden text-sotogreen-900"><i class="fa-solid fa-bars-staggered text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-pattern relative py-20 lg:py-32 px-4 text-center">
+        <div class="max-w-4xl mx-auto text-white">
+            <span class="bg-sotoyellow-500/20 text-sotoyellow-400 px-4 py-2 rounded-full text-[10px] font-black uppercase tracking-widest mb-6 inline-block border border-sotoyellow-500/30">Digital Menu</span>
+            <h1 class="text-5xl lg:text-8xl font-black font-serif leading-tight mb-8">
+                Pilih Menu <br><span class="italic text-sotoyellow-500">Sesuka Hati</span>
+            </h1>
+            <p class="text-sotogreen-100 text-lg opacity-70 mb-12 max-w-xl mx-auto italic">Klik ikon tambah (+) pada menu untuk memesan dan kirim langsung ke WhatsApp admin.</p>
+            <div class="flex justify-center gap-4">
+                <a href="#soto-container" class="bg-sotoyellow-500 text-sotogreen-950 font-black px-10 py-4 rounded-2xl uppercase tracking-widest text-xs shadow-2xl hover:bg-sotoyellow-400 transition-all">Lihat Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <main id="menu-container" class="max-w-6xl mx-auto py-20 px-4">
+        
+        <div id="santan" class="mb-20">
+            <h2 class="text-2xl font-black font-serif text-sotogreen-900 uppercase italic mb-8 border-l-8 border-sotoyellow-500 pl-4 tracking-tighter">I. Soto Santan (Rp 23.000)</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <script>
+                    const santan = ["Soto Santen", "Soto Santan Daging", "Soto Santan Campur", "Soto Santan Kikil", "Soto Santan Paru", "Soto Santan Ayam"];
+                    santan.forEach(item => {
+                        document.write(`
+                            <div class="bg-white p-6 rounded-3xl border border-stone-100 shadow-sm flex justify-between items-center hover:border-sotogreen-300 transition-all group">
+                                <span class="font-bold text-stone-700 uppercase text-[10px] tracking-widest">${item}</span>
+                                <button onclick="addToCart('${item}', 23000)" class="w-10 h-10 bg-sotogreen-50 text-sotogreen-700 rounded-xl flex items-center justify-center hover:bg-sotogreen-700 hover:text-white transition-all shadow-sm">
+                                    <i class="fa-solid fa-plus"></i>
+                                </button>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </div>
+
+        <div id="mie" class="mb-20 bg-sotogreen-900 p-8 md:p-12 rounded-[3rem] shadow-2xl">
+            <h2 class="text-2xl font-black font-serif text-sotoyellow-500 uppercase italic mb-8 flex items-center gap-4">II. Soto Mie <div class="h-px bg-white/10 flex-grow"></div></h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white/5 border border-white/10 p-6 rounded-3xl flex justify-between items-center">
+                    <div>
+                        <h4 class="text-white font-bold text-xs">Soto Mie</h4>
+                        <p class="text-sotoyellow-500 font-black text-sm">20.000</p>
+                    </div>
+                    <button onclick="addToCart('Soto Mie', 20000)" class="bg-sotoyellow-500 text-sotogreen-950 w-10 h-10 rounded-xl flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-6 rounded-3xl flex justify-between items-center">
+                    <div>
+                        <h4 class="text-white font-bold text-xs">Soto Mie Daging</h4>
+                        <p class="text-sotoyellow-500 font-black text-sm">20.000</p>
+                    </div>
+                    <button onclick="addToCart('Soto Mie Daging', 20000)" class="bg-sotoyellow-500 text-sotogreen-950 w-10 h-10 rounded-xl flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-6 rounded-3xl flex justify-between items-center">
+                    <div>
+                        <h4 class="text-white font-bold text-xs">Soto Mie Kikil</h4>
+                        <p class="text-sotoyellow-500 font-black text-sm">20.000</p>
+                    </div>
+                    <button onclick="addToCart('Soto Mie Kikil', 20000)" class="bg-sotoyellow-500 text-sotogreen-950 w-10 h-10 rounded-xl flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-solid fa-plus"></i></button>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-6 rounded-3xl flex justify-between items-center">
+                    <div>
+                        <h4 class="text-white font-bold text-xs">Soto Mie Risol</h4>
+                        <p class="text-sotoyellow-500 font-black text-sm">15.000</p>
+                    </div>
+                    <button onclick="addToCart('Soto Mie Risol', 15000)" class="bg-sotoyellow-500 text-sotogreen-950 w-10 h-10 rounded-xl flex items-center justify-center hover:scale-110 transition-transform"><i class="fa-solid fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div id="bening" class="mb-20">
+            <h2 class="text-2xl font-black font-serif text-sotogreen-900 uppercase italic mb-8 border-l-8 border-sotogreen-700 pl-4 tracking-tighter">III. Soto Bening (Rp 23.000)</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-2">
+                <script>
+                    const bening = ["Soto Daging Bening", "Soto Campur Bening", "Soto Daging Paru Bening", "Soto Kikil Bening", "Soto Ayam Bening", "Soto Paru Bening"];
+                    bening.forEach(item => {
+                        document.write(`
+                            <div class="flex justify-between py-4 border-b border-stone-100 items-center">
+                                <span class="font-bold text-[10px] uppercase text-stone-500 tracking-widest">${item}</span>
+                                <button onclick="addToCart('${item}', 23000)" class="text-sotogreen-700 hover:text-sotogreen-900 p-2"><i class="fa-solid fa-circle-plus text-2xl"></i></button>
+                            </div>
+                        `);
+                    });
+                </script>
+            </div>
+        </div>
+
+        <div id="minuman" class="grid md:grid-cols-2 gap-12 pt-12 border-t border-stone-200">
+            <div>
+                <h3 class="text-xl font-black font-serif text-sotogreen-900 uppercase italic mb-8">Minuman Segar</h3>
+                <div class="bg-white p-6 rounded-[2rem] shadow-sm space-y-4">
+                    <div class="flex justify-between items-center border-b pb-3 border-stone-50">
+                        <span class="text-xs font-bold">Es Jeruk (10k)</span>
+                        <button onclick="addToCart('Es Jeruk', 10000)" class="text-sotogreen-600"><i class="fa-solid fa-square-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-3 border-stone-50">
+                        <span class="text-xs font-bold">Es Teh Manis (5k)</span>
+                        <button onclick="addToCart('Es Teh Manis', 5000)" class="text-sotogreen-600"><i class="fa-solid fa-square-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-3 border-stone-50">
+                        <span class="text-xs font-bold">Teh Manis (Anget/Panas) (5k)</span>
+                        <button onclick="addToCart('Teh Manis Anget/Panas', 5000)" class="text-sotogreen-600"><i class="fa-solid fa-square-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-3 border-stone-50">
+                        <span class="text-xs font-bold">Teh Tawar Anget (2k)</span>
+                        <button onclick="addToCart('Teh Tawar Anget', 2000)" class="text-sotogreen-600"><i class="fa-solid fa-square-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-3 border-stone-50">
+                        <span class="text-xs font-bold">Es Teh Tawar (3k)</span>
+                        <button onclick="addToCart('Es Teh Tawar', 3000)" class="text-sotogreen-600"><i class="fa-solid fa-square-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b pb-3 border-stone-50">
+                        <span class="text-xs font-bold">Le Mineral / Teh Pucuk (5k)</span>
+                        <button onclick="addToCart('Le Mineral/Teh Pucuk', 5000)" class="text-sotogreen-600"><i class="fa-solid fa-square-plus text-2xl"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 class="text-xl font-black font-serif text-sotogreen-900 uppercase italic mb-8">Pelengkap</h3>
+                <div class="bg-sotogreen-950 text-white p-8 rounded-[2rem] shadow-xl space-y-4">
+                    <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-sotogreen-300 italic">Nasi Putih (5k)</span>
+                        <button onclick="addToCart('Nasi Putih', 5000)" class="text-sotoyellow-500"><i class="fa-solid fa-circle-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-stone-400">Emping Melinjo (5k)</span>
+                        <button onclick="addToCart('Emping Melinjo', 5000)" class="text-sotoyellow-500"><i class="fa-solid fa-circle-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-stone-400">Kerupuk Putih (3k)</span>
+                        <button onclick="addToCart('Kerupuk Putih', 3000)" class="text-sotoyellow-500"><i class="fa-solid fa-circle-plus text-2xl"></i></button>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-white/5 pb-3">
+                        <span class="text-xs font-bold uppercase tracking-widest text-stone-400">Risol Goreng (1k)</span>
+                        <button onclick="addToCart('Risol Goreng', 1000)" class="text-sotoyellow-500"><i class="fa-solid fa-circle-plus text-2xl"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="floating-cart" class="fixed bottom-8 right-8 z-[100] transform scale-0 transition-all duration-500">
+        <button onclick="sendOrder()" class="bg-emerald-600 hover:bg-emerald-700 text-white p-5 rounded-3xl shadow-2xl flex items-center gap-4 border-4 border-white">
+            <div class="flex flex-col text-left leading-none">
+                <span id="cart-summary" class="text-[10px] font-black uppercase opacity-70 tracking-widest">0 Pesanan</span>
+                <span class="text-sm font-black uppercase tracking-tighter">Kirim ke WhatsApp</span>
+            </div>
+            <i class="fab fa-whatsapp text-3xl"></i>
+        </button>
+        <button onclick="resetCart()" class="absolute -top-3 -left-3 bg-red-600 text-white w-8 h-8 rounded-full shadow-lg text-xs"><i class="fa-solid fa-trash-can"></i></button>
+    </div>
+
+    <footer id="lokasi" class="bg-stone-950 text-white py-20 px-4">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+            <div class="space-y-6">
+                <h2 class="text-4xl font-black font-serif italic text-sotoyellow-500">Kunjungi Kami</h2>
+                <p class="text-stone-400 text-sm leading-relaxed">Jl. Achmad Sobana No.35, RT.03/RW.07, Bantarjati, Kec. Bogor Utara, Kota Bogor.<br><span class="text-white font-bold italic">Buka Setiap Hari: 07:00 — 19:00 WIB</span></p>
+                <div class="flex flex-wrap gap-4 pt-4">
+                    <a href="https://maps.google.com/?q=Soto+Bogor+Nanda+Bantarjati" target="_blank" class="bg-white text-stone-900 px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-[10px] flex items-center gap-3">
+                        <i class="fa-solid fa-location-dot"></i> Google Maps
+                    </a>
+                    <a href="https://wa.me/6285282952836" target="_blank" class="bg-sotogreen-700 text-white px-8 py-4 rounded-xl font-bold uppercase tracking-widest text-[10px] flex items-center gap-3">
+                        <i class="fab fa-whatsapp"></i> Hubungi Admin
+                    </a>
+                </div>
+            </div>
+            <div class="text-right opacity-30 text-[10px] font-black uppercase tracking-[0.5em]">
+                &copy; 2026 Soto Bogor Nanda
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let cart = {};
+        const cartCountEl = document.getElementById('cart-count');
+        const cartSummaryEl = document.getElementById('cart-summary');
+        const floatingCart = document.getElementById('floating-cart');
+
+        function addToCart(name, price) {
+            if (cart[name]) {
+                cart[name].qty += 1;
+            } else {
+                cart[name] = { price: price, qty: 1 };
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            let totalItems = 0;
+            for (let item in cart) {
+                totalItems += cart[item].qty;
+            }
+
+            if (totalItems > 0) {
+                cartCountEl.innerText = totalItems;
+                cartCountEl.classList.remove('hidden');
+                cartCountEl.classList.add('cart-badge');
+                
+                cartSummaryEl.innerText = totalItems + " Pesanan Terpilih";
+                floatingCart.classList.remove('scale-0');
+                floatingCart.classList.add('scale-100');
+            } else {
+                cartCountEl.classList.add('hidden');
+                floatingCart.classList.remove('scale-100');
+                floatingCart.classList.add('scale-0');
+            }
+
+            // Remove animation class after finish
+            setTimeout(() => {
+                cartCountEl.classList.remove('cart-badge');
+            }, 300);
+        }
+
+        function resetCart() {
+            cart = {};
+            updateUI();
+        }
+
+        function sendOrder() {
+            let phoneNumber = "6285282952836";
+            let message = "Halo Soto Bogor Nanda, saya ingin memesan:\n\n";
+            let grandTotal = 0;
+
+            for (let item in cart) {
+                let totalPerItem = cart[item].price * cart[item].qty;
+                message += `• ${item} (x${cart[item].qty}) - Rp${totalPerItem.toLocaleString('id-ID')}\n`;
+                grandTotal += totalPerItem;
+            }
+
+            message += `\n*Total Tagihan: Rp${grandTotal.toLocaleString('id-ID')}*`;
+            message += `\n\nMohon segera diproses ya, terima kasih!`;
+
+            let encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+
+        // Toggle Mobile Menu
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+</body>
+</html>
